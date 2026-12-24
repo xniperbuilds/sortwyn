@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-density="compact">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sortwyn Quick Search</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body class="quick">
+  <div class="qwrap">
+    <div class="qbox" role="dialog" aria-label="Quick Search">
+      <div class="qhead" data-tauri-drag-region>
+        <span id="mark"></span>
+        <input id="q" placeholder="Search files and folders…" autocomplete="off" spellcheck="false" aria-label="Quick Search" />
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="qlist" id="list" role="listbox" aria-label="Results"></div>
+      <div class="qfoot"><span>↑↓ choose</span><span>Enter open</span><span>Ctrl+Enter folder</span><span>Ctrl+C copy path</span><span>Tab full window</span></div>
+    </div>
+  </div>
+  <script type="module" src="/src/quick.ts"></script>
+</body>
+</html>

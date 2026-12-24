@@ -1,0 +1,17 @@
+[package]
+name = "sortwyn-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sortwyn"
+path = "src/main.rs"
+
+[dependencies]
+sortwyn-index = { path = "../sortwyn-index" }
+sortwyn-proto = { path = "../sortwyn-proto" }
+sortwyn-content = { path = "../sortwyn-content" }
+sortwyn-organize = { path = "../sortwyn-organize" }
+

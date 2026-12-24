@@ -1,0 +1,17 @@
+[package]
+name = "sortwyn-service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "sortwyn-service"
+path = "src/main.rs"
+
+[dependencies]
+sortwyn-index = { path = "../sortwyn-index" }
+sortwyn-proto = { path = "../sortwyn-proto" }
+serde_json = { workspace = true }
+windows-service = { workspace = true }
+windows-sys = { workspace = true }

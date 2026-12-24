@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sortwyn Guide</title>
+<style>
+  :root {
+    --bg: #071a19; --panel: #0d2725; --hair: #1d3b38; --fg: #e8f2f0; --fg2: #9fbab5;
+    --teal: #2fc6b1; --amber: #f2a93b; --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; background: radial-gradient(1200px 600px at 80% -10%, #10403b 0%, var(--bg) 55%); color: var(--fg); font: 15px/1.65 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  .wrap { display: grid; grid-template-columns: 240px minmax(0, 760px); gap: 48px; max-width: 1100px; margin: 0 auto; padding: 48px 28px 80px; }
+  nav { position: sticky; top: 32px; align-self: start; display: flex; flex-direction: column; gap: 2px; font-size: 13.5px; }
+  nav .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; margin-bottom: 18px; }
+  nav a { color: var(--fg2); text-decoration: none; padding: 5px 10px; border-radius: 8px; }
+  nav a:hover, nav a:focus-visible { color: var(--fg); background: var(--panel); outline: none; }
+  h1 { font-size: 34px; line-height: 1.15; margin: 0 0 10px; letter-spacing: -.01em; }
+  h1 span { color: var(--teal); }
+  .lead { color: var(--fg2); font-size: 16.5px; margin: 0 0 30px; max-width: 60ch; }
+  section { padding-top: 28px; border-top: 1px solid var(--hair); margin-top: 28px; }
+  h2 { font-size: 21px; margin: 0 0 10px; display: flex; align-items: center; gap: 10px; }
+  h2 .n { font: 600 12px var(--mono); color: var(--bg); background: var(--amber); border-radius: 6px; padding: 2px 7px; }
+  h3 { font-size: 15.5px; margin: 18px 0 6px; color: var(--fg); }
+  p, li { color: var(--fg2); max-width: 68ch; }
+  b, strong { color: var(--fg); }
+  ul, ol { padding-left: 20px; }
+  li { margin: 4px 0; }
+  code, kbd { font-family: var(--mono); font-size: 13px; background: var(--panel); border: 1px solid var(--hair); border-radius: 6px; padding: 1px 6px; color: var(--fg); }
+  kbd { border-bottom-width: 2px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--hair); vertical-align: top; }
+  th { color: var(--fg2); font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; }
+  td:first-child { white-space: nowrap; }
+  .note { border-left: 3px solid var(--teal); background: var(--panel); padding: 10px 14px; border-radius: 0 10px 10px 0; color: var(--fg2); margin: 12px 0; }
+  .warn { border-left-color: var(--amber); }
+  .tree { font: 13px/1.55 var(--mono); background: var(--panel); border: 1px solid var(--hair); border-radius: 10px; padding: 12px 16px; color: var(--fg2); white-space: pre; overflow-x: auto; }
+  .tree b { color: var(--teal); font-weight: 600; }
+  footer { margin-top: 48px; color: var(--fg2); font-size: 13px; }
+  .connect { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 22px; border: 0; border-radius: 14px; background: linear-gradient(120deg, rgba(47,198,177,.22), rgba(242,169,59,.14)); box-shadow: inset 0 0 0 1px var(--hair); margin-top: 40px; }
+  .connect > div { flex: 1 1 260px; }
+  .cbtn { display: inline-flex; align-items: center; padding: 10px 16px; border-radius: 10px; font-weight: 600; text-decoration: none; color: #fff; }
+  .cbtn.wa { background: #1fa855; } .cbtn.tg { background: #229ed9; }
+  .cbtn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 860px) { .wrap { grid-template-columns: 1fr; gap: 20px; } nav { position: static; flex-direction: row; flex-wrap: wrap; } nav .brand { width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav aria-label="Contents">
+    <div class="brand"><svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="21" width="6" height="8" rx="1.5" fill="#2fc6b1"/><rect x="11" y="15" width="6" height="14" rx="1.5" fill="#2fc6b1"/><rect x="19" y="9" width="6" height="20" rx="1.5" fill="#2fc6b1"/><rect x="25" y="3" width="5" height="5" rx="1.2" fill="#f2a93b"/></svg>Sortwyn</div>
+    <a href="#start">Getting started</a>
+    <a href="#search">Search</a>
+    <a href="#quick">Quick Search</a>
+    <a href="#organize">Organize</a>
+    <a href="#auto">Auto organize</a>
+    <a href="#undo">Timeline &amp; Undo</a>
+    <a href="#drives">Drives</a>
+    <a href="#library">Library</a>
+    <a href="#notes">Notes</a>
+    <a href="#dupes">Duplicates</a>
+    <a href="#space">Free space</a>
+    <a href="#rightclick">Right-click</a>
+    <a href="#data">Your data</a>
+    <a href="#faq">Questions</a>
+    <a href="#connect">Connect</a>
+  </nav>
+
+  <main>
+    <h1>Find everything. <span>Keep it tidy.</span></h1>
+    <p class="lead">Sortwyn searches every file on your PC the moment you type, and keeps Downloads, your Desktop and any drive in order — with every move listed and undoable.</p>
+
+    <section id="start">
+      <h2><span class="n">01</span>Getting started</h2>
+      <ol>
+        <li>Open Sortwyn from the Start menu. The first time, a short tour shows the main parts.</li>
+        <li>After the tour, Sortwyn asks once whether to <b>organize Downloads and Desktop automatically</b>. Read what it will do; you can say no and switch it on later in <b>Settings → Auto organize</b>.</li>
+        <li>Sortwyn keeps running in the tray (bottom-right). Closing the window does not quit it; use the tray menu → <b>Quit Sortwyn</b> to stop it.</li>
+      </ol>
+      <div class="note">If you installed the <b>Sortwyn Index</b> service, whole drives are searchable at once (the footer shows <code>C:\ · live</code>). Without it, Sortwyn searches your own folders (Desktop, Documents, Downloads, Pictures, Videos, Music, OneDrive).</div>
+    </section>
+
+    <section id="search">
+      <h2><span class="n">02</span>Search</h2>
+      <p>Type any part of a name. Results appear as you type. Double-click or press <kbd>Enter</kbd> to open a file; the folder arrow (or <kbd>Ctrl</kbd>+<kbd>Enter</kbd>) shows it in Explorer; <kbd>Ctrl</kbd>+<kbd>C</kbd> copies its path.</p>
+      <table>
+        <tr><th>Type</th><th>Finds</th></tr>
+        <tr><td><code>invoice 2026</code></td><td>names with both words</td></tr>
+        <tr><td><code>cv | resume</code></td><td>either word</td></tr>
+        <tr><td><code>report !draft</code></td><td>"report" but not "draft"</td></tr>
+        <tr><td><code>"exact phrase"</code></td><td>those words together</td></tr>
+        <tr><td><code>*.pdf</code> · <code>ext:jpg;png</code></td><td>by file type</td></tr>
+        <tr><td><code>size:&gt;100mb</code> · <code>size:1mb..10mb</code></td><td>by size</td></tr>
+        <tr><td><code>dm:today</code> · <code>dm:lastweek</code> · <code>dm:2026-12</code></td><td>by date modified</td></tr>
+        <tr><td><code>path:downloads</code> · <code>drive:D</code></td><td>in a place</td></tr>
+        <tr><td><code>folder:</code> · <code>file:</code></td><td>only folders / only files</td></tr>
+      </table>
+      <h3>Words inside documents</h3>
+      <p>Sortwyn also reads the text of PDFs (scans too), Word, Excel, PowerPoint and text files in your folders, on this PC only. Search <code>northwind</code> and an invoice named <code>1.pdf</code> that mentions Northwind is found, marked <b>inside</b>. Add more folders in <b>Settings → Read inside documents</b>.</p>
+    </section>
+
+    <section id="quick">
+      <h2><span class="n">03</span>Quick Search — from any app</h2>
+      <p>Press the Quick Search hotkey anywhere in Windows (shown in the search box and the tray menu, usually <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Space</kbd>). A small box opens; type, press <kbd>Enter</kbd>, done.</p>
+      <ul>
+        <li>Choose the keys — or record your own — in <b>Settings → Quick Search hotkey</b>. Where the box opens: <b>Settings → Quick Search position</b>.</li>
+        <li>Type <code>&gt; note buy milk</code> in the box to save a note without opening Sortwyn. Type <code>&gt;</code> alone for commands.</li>
+      </ul>
+    </section>
+
+    <section id="organize">
+      <h2><span class="n">04</span>Organize</h2>
+      <p><b>Organize</b> looks at a folder (Downloads by default) and suggests a home for each file. Nothing moves until you press <b>Move</b>. Files marked <b>sure</b> are ticked for you; the rest are your call.</p>
+      <h3>Where the sorted files go</h3>
+      <ul>
+        <li><b>In a “Sortwyn” folder here</b> — one folder inside the one you are tidying, with sub-folders in it.</li>
+        <li><b>Right inside this folder</b> — the sub-folders are made directly in it.</li>
+        <li><b>In my Sortwyn folder</b> — everything goes to <code>C:\Users\&lt;you&gt;\Sortwyn</code>.</li>
+      </ul>
+      <div class="tree">Downloads
+└─ <b>Sortwyn</b>
+   ├─ Invoices\2026
+   ├─ CV
+   ├─ Screenshots\2026-12
+   ├─ WhatsApp\2026
+   ├─ Movies\Dune (2021)
+   ├─ Music\Artist name
+   ├─ Software\Installers
+   ├─ Archives
+   ├─ Code
+   └─ Other\JSON</div>
+      <h3>Mixed folders inside</h3>
+      <p>Tick <b>Also tidy mixed folders inside</b> and folders that hold different kinds of files get their own sub-folders — inside themselves; a file never leaves its folder. It goes two levels deep.</p>
+      <h3>Never touched</h3>
+      <ul>
+        <li>Shortcuts, hidden and system files, and anything in Windows or program folders.</li>
+        <li>App, website and code folders (a project file, or any page, script or program inside) — splitting them would break them.</li>
+        <li>Folders that are one thing — a photo album, a TV season, a movie with subtitles — and folders of one kind only.</li>
+        <li>Files changed in the last 10 minutes, open in another program, or only in the cloud (OneDrive placeholders are never downloaded).</li>
+        <li>Folders on your <b>Never touch</b> list (Settings → Auto organize). Right after you say yes to automatic organizing, Sortwyn lists your Downloads and Desktop folders with projects, apps and websites already ticked; <b>Pick folders to leave alone…</b> opens that list again.</li>
+      </ul>
+    </section>
+
+    <section id="auto">
+      <h2><span class="n">05</span>Auto organize</h2>
+      <p>With <b>Settings → Auto organize → On</b>, Sortwyn tidies the folders you list by itself, every couple of minutes, in the background.</p>
+      <table>
+        <tr><th>Setting</th><th>Choices</th></tr>
+        <tr><td>Folders</td><td>Downloads by default; add Desktop or any folder.</td></tr>
+        <tr><td>Where sorted files go</td><td>a “Sortwyn” folder inside each · right inside each · your Sortwyn folder</td></tr>
+        <tr><td>Wait after a file arrives</td><td>10 minutes · 30 minutes · 1 hour · 1 day</td></tr>
+        <tr><td>Never touch</td><td>folders left exactly as they are (projects are found and ticked for you)</td></tr>
+        <tr><td>Which files</td><td>only ones Sortwyn is sure about · everything that has a place (scripts go to <code>Code</code>, unknown types to <code>Other</code>)</td></tr>
+      </table>
+      <div class="note">A file you put back with <b>Undo</b> is never moved by Auto again.</div>
+    </section>
+
+    <section id="undo">
+      <h2><span class="n">06</span>Timeline &amp; Undo</h2>
+      <p>Every move Sortwyn makes — by you or by Auto — is listed in <b>Timeline</b>, newest first. <b>Undo all</b> puts a whole batch back; <b>Undo</b> on one line puts back a single file. Lost a file? Type part of its name in Timeline's search to see where it went.</p>
+    </section>
+
+    <section id="drives">
+      <h2><span class="n">07</span>Drives — a messy USB or disk</h2>
+      <p>Pick a drive (or any folder), press <b>Scan</b>, check the before/after, then <b>Clean up</b>. Everything goes into a <code>Sortwyn</code> folder on that drive. The drive keeps its own history, so you can undo the clean-up later, even on another PC with Sortwyn.</p>
+    </section>
+
+    <section id="library">
+      <h2><span class="n">08</span>Library</h2>
+      <p>Every HTML page on your PC in one place — with its page title — plus tabs for PDFs, Office files, videos, music, fonts, apps and scripts. <b>▶ Run</b> opens a page in your browser, <b>Folder</b> shows where it lives, <b>☆</b> makes it a favourite, and <b>Add to folder…</b> groups it in a folder of your own. These folders are only in Sortwyn: the files do not move.</p>
+    </section>
+
+    <section id="notes">
+      <h2><span class="n">09</span>Notes</h2>
+      <p>Notes are locked with your Windows account and stay on this PC. Templates cover logins, cards, bank accounts, Wi-Fi, licences, servers, wallets and API keys (secret fields stay hidden until you press 👁), plus checklists, copy boards (click a cell to copy it), account lists and temporary notes that delete themselves after a day.</p>
+      <p>Paste a file or folder path into a note to attach it — that file then shows 📝 in search. <b>Export all</b> writes a readable backup to Documents; keep it safe.</p>
+    </section>
+
+    <section id="dupes">
+      <h2><span class="n">10</span>Duplicates</h2>
+      <p><b>Exact copies</b> finds files that are the same byte for byte. Sets where the extra copies clearly are copies (<code>(1)</code>, <code>- Copy</code>, in Downloads) are ticked; others wait for you. <b>Look-alike photos</b> finds the same picture resized, re-saved or sent over WhatsApp, with thumbnails to compare; nothing is ticked there.</p>
+      <div class="note">Extra copies go to the <b>Recycle Bin</b>, and each one is compared again right before. Changed your mind? Restore it from the Recycle Bin.</div>
+    </section>
+
+    <section id="space">
+      <h2><span class="n">11</span>Free space</h2>
+      <p><b>Disk map</b> measures a drive or folder and lists what takes the room, biggest first; click a folder to look inside. <b>Clean-up</b> finds installers downloaded over 30 days ago, unfinished downloads, old temporary files and empty folders. Empty folders are never ticked for you: some apps keep them on purpose.</p>
+    </section>
+
+    <section id="rightclick">
+      <h2><span class="n">12</span>Right-click in Explorer</h2>
+      <p>Right-click a folder, the empty space inside one, or a drive (Windows 11: <b>Show more options</b>) for <b>Organize with Sortwyn</b>, <b>Search here with Sortwyn</b> and <b>Find duplicates here</b>. Turn this off in <b>Settings → Explorer right-click</b>.</p>
+      <p>In Sortwyn, <kbd>Ctrl</kbd>+<kbd>K</kbd> finds any page, setting or note by name.</p>
+    </section>
+
+    <section id="data">
+      <h2><span class="n">13</span>Your data</h2>
+      <ul>
+        <li>Everything stays on this PC. Sortwyn sends nothing anywhere.</li>
+        <li>Your history (for Undo), notes, Library folders and settings live in <code>%LOCALAPPDATA%\Sortwyn</code> and <code>%APPDATA%\Sortwyn</code>.</li>
+        <li>Uninstalling removes the program, the index service and its index, and the right-click and start-up entries. Your notes and history stay, so a reinstall picks up where you left off.</li>
+      </ul>
+    </section>
+
+    <section id="faq">
+      <h2><span class="n">14</span>Questions</h2>
+      <h3>A file I need was moved. Where is it?</h3>
+      <p>Open <b>Timeline</b> and type part of its name, or search for it — then Undo if you want it back.</p>
+      <h3>The hotkey does nothing.</h3>
+      <p>Another app may own those keys. Check <b>Settings → Quick Search hotkey</b> (“In use now”) or the tray menu, and pick or record other keys.</p>
+      <h3>Search shows only my own folders.</h3>
+      <p>The Sortwyn Index service is not installed or not running. Run the installer again with <b>Instant search of whole drives</b> ticked.</p>
+      <h3>Why didn't Auto move a file?</h3>
+      <p>It may be newer than the wait time, open in another program, a shortcut, in an app or code folder, a file you once put back, or — with “only sure ones” — a file Sortwyn is not sure about. Organize shows the reason under <b>kept safe</b>.</p>
+    </section>
+
+    <section id="connect" class="connect">
+      <div><h2 style="margin:0">Connect with us</h2><p style="margin:4px 0 0">News, new tools and help — join the community.</p></div>
+      <a class="cbtn wa" href="https://whatsapp.com/channel/0029VaCwtj965yDBAu7ws320" target="_blank" rel="noopener noreferrer">WhatsApp channel</a>
+      <a class="cbtn tg" href="https://t.me/vexorbuilds" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </section>
+    <footer>Sortwyn · free and open source (GPL-3.0) · by XniperBuilds</footer>
+  </main>
+</div>
+</body>
+</html>

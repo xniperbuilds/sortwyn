@@ -1,0 +1,15 @@
+target/
+**/target/
+*.pdb
+/spikes/results/*.bin
+node_modules/
+dist/
+.DS_Store
+Thumbs.db
+/spikes/results/
+/spikes/models/
+/apps/desktop/src-tauri/gen/
+
+# casegrid runs (paths of this PC)
+/qa/casegrid/grid.json
+/qa/casegrid/results.json

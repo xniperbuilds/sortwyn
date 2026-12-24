@@ -1,0 +1,32 @@
+{
+  "name": "Sortwyn 0.1.0 — organizer move safety (Suggest → Apply → Undo)",
+  "factors": {
+    "kind": ["invoice_pdf", "screenshot", "unknown_ext", "shortcut_lnk"],
+    "name_shape": ["plain", "urdu_unicode", "very_long"],
+    "age": ["settled", "fresh_under_10min"],
+    "attr": ["normal", "hidden", "readonly"],
+    "in_use": ["free", "locked_by_other_app"],
+    "collision": ["none", "same_name_at_destination"],
+    "dest": ["inside_folder", "other_folder_same_drive"],
+    "action": ["apply", "apply_then_undo", "apply_twice"],
+    "neighbours": ["none", "300_other_files"],
+    "dest_access": ["writable", "write_denied"]
+  },
+  "risk": ["in_use", "collision", "attr", "action", "dest_access"],
+  "notes": "connectivity: no network in the organizer (service down = S2). state: first run vs upgrade = S1/S3. correctness = every file content (hash multiset) identical before/after; nothing overwritten.",
+  "constraints": [],
+  "gates": [],
+  "repros": [
+    {"name": "R1 pre-existing empty folder survives apply+undo (remove_empty_dirs bug, fixed 22-Dec)", "steps": ["empty folder 'Old' inside the root", "apply + undo", "'Old' still exists"]},
+    {"name": "R2 a file the user put back is never moved again by Auto (keep-list)", "steps": ["cargo test auto_moves_only_sure_settled_files_and_respects_undo"]},
+    {"name": "R3 photo albums go to Pictures\\Albums\\<year>, never a bare '2026' folder at the root", "steps": ["cargo test folders_move_as_units_and_text_decides_unnamed_documents"]},
+    {"name": "R4 drive clean-up never removes folders that were already empty", "steps": ["cargo test drive_clean_up_whole_tree_with_its_own_journal"]},
+    {"name": "R5 duplicates: nothing recycled when the kept copy changed or vanished", "steps": ["cargo test duplicates_are_exact_and_recycled_only_after_a_fresh_check"]}
+  ],
+  "sequences": [
+    {"name": "S1 install (service ticked) → app opens → search a whole drive → uninstall → service gone, ProgramData\\Sortwyn gone, user data kept", "steps": ["run installer (UAC)", "sc query SortwynIndex = RUNNING", "app status mode=service", "uninstall", "sc query fails", "%LOCALAPPDATA%\\Sortwyn still there"]},
+    {"name": "S2 install without the service → app works on the user's folders (local index)", "steps": ["installer, untick service", "app status mode=local"]},
+    {"name": "S3 reinstall over a running copy → app closed and replaced, service replaced, no duplicate service", "steps": ["install twice", "one SortwynIndex service, new path"]},
+    {"name": "S4 sign out / restart → app starts in the tray (--background), hotkey works, no window", "steps": ["restart Windows", "tray icon present, no window", "hotkey opens Quick box"]}
+  ]
+}

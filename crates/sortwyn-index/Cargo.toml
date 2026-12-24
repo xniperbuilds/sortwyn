@@ -1,0 +1,12 @@
+[package]
+name = "sortwyn-index"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+ntfs-reader = { workspace = true }
+rayon = { workspace = true }
+regex = { workspace = true }
+windows-sys = { workspace = true }

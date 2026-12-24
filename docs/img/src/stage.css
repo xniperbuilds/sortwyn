@@ -1,0 +1,33 @@
+@font-face { font-family: "Bricolage"; src: url("../../../apps/desktop/src/assets/fonts/BricolageGrotesque-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "JBM"; src: url("../../../apps/desktop/src/assets/fonts/JetBrainsMono-500.woff2"); font-weight: 500; }
+:root { --abyss: #0B3B3C; --teal: #127C74; --mint: #5FD3C4; --amber: #F5A524; --text: #E8F2EF; --text2: #A1B6B2; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { overflow: hidden; }
+body { font-family: "Segoe UI", system-ui, sans-serif; color: var(--text); position: relative;
+  background:
+    radial-gradient(900px 620px at 88% -18%, rgba(30, 128, 118, .55), transparent 62%),
+    radial-gradient(700px 500px at 12% 118%, rgba(11, 59, 60, .9), transparent 70%),
+    linear-gradient(160deg, #0A1E1F 0%, #071314 55%, #050D0E 100%); }
+/* perspective floor: hairlines that recede toward the panels */
+.floor { position: absolute; inset: 0; background:
+  repeating-linear-gradient(90deg, rgba(95, 211, 196, .055) 0 1px, transparent 1px 64px),
+  repeating-linear-gradient(0deg, rgba(95, 211, 196, .055) 0 1px, transparent 1px 64px);
+  transform: perspective(700px) rotateX(62deg) translateY(38%) scale(2.2); transform-origin: 70% 100%;
+  mask-image: linear-gradient(to top, #000 0%, transparent 55%); -webkit-mask-image: linear-gradient(to top, #000 0%, transparent 55%); }
+.copy { position: absolute; z-index: 3; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand .word { font-family: "Bricolage"; font-weight: 700; letter-spacing: -.01em; }
+h1 { font-family: "Bricolage"; font-weight: 700; letter-spacing: -.025em; line-height: 1.02; }
+h1 em { font-style: normal; color: var(--mint); }
+.sub { color: var(--text2); line-height: 1.45; }
+.tags { display: flex; gap: 10px; flex-wrap: wrap; }
+.tag { font-family: "JBM"; font-size: 14px; color: #CFE3DF; padding: 7px 12px; border-radius: 8px;
+  background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 6px 14px rgba(0, 0, 0, .25); }
+.tag b { color: var(--amber); font-weight: 500; }
+.stage { position: absolute; z-index: 2; perspective: 1600px; }
+.panel { position: absolute; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: 0 2px 0 rgba(255, 255, 255, .06) inset, 0 40px 80px rgba(0, 0, 0, .55), 0 12px 24px rgba(0, 0, 0, .35); }
+.panel img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; }
+.panel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255, 255, 255, .10), transparent 38%); pointer-events: none; }
+.blocks { position: absolute; z-index: 4; filter: drop-shadow(0 22px 26px rgba(0, 0, 0, .55)); }

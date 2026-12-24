@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>Sortwyn mark — small sizes (16–24 px), pixel-snapped</title>
+  <rect x="1" y="11" width="4" height="4" rx="1" fill="#5FD3C4"/>
+  <rect x="6" y="11" width="4" height="4" rx="1" fill="#5FD3C4"/>
+  <rect x="6" y="6" width="4" height="4" rx="1" fill="#127C74"/>
+  <rect x="11" y="11" width="4" height="4" rx="1" fill="#5FD3C4"/>
+  <rect x="11" y="6" width="4" height="4" rx="1" fill="#127C74"/>
+  <rect x="11" y="1" width="4" height="4" rx="1" fill="#F5A524"/>
+</svg>

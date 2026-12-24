@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-density="compact">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sortwyn</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <aside class="side" aria-label="Sections">
+      <div class="brand" id="brand"></div>
+      <button type="button" class="nav" data-page="search" aria-current="page"><span id="ic-search"></span><span class="label">Search</span></button>
+      <button type="button" class="nav" data-page="organize"><span id="ic-organize"></span><span class="label">Organize</span></button>
+      <button type="button" class="nav" data-page="drives"><span id="ic-drives"></span><span class="label">Drives</span></button>
+      <button type="button" class="nav" data-page="library"><span id="ic-library"></span><span class="label">Library</span></button>
+      <button type="button" class="nav" data-page="notes"><span id="ic-notes"></span><span class="label">Notes</span></button>
+      <button type="button" class="nav" data-page="dupes"><span id="ic-dupes"></span><span class="label">Duplicates</span></button>
+      <button type="button" class="nav" data-page="space"><span id="ic-space"></span><span class="label">Free space</span></button>
+      <button type="button" class="nav" data-page="timeline"><span id="ic-timeline"></span><span class="label">Timeline</span></button>
+      <button type="button" class="nav" data-page="settings"><span id="ic-settings"></span><span class="label">Settings</span></button>
+      <div class="grow"></div>
+      <div class="status" id="status" aria-live="polite">Starting…</div>
+      <button type="button" class="nav" id="collapse" title="Collapse sidebar" aria-label="Collapse sidebar"><span id="ic-panel"></span><span class="label">Collapse</span></button>
+    </aside>
+
+    <main class="main" id="page-search">
+      <div class="top">
+        <label class="sbar">
+          <span id="ic-search2"></span>
+          <input id="q" placeholder="Search every file…   e.g.  invoice ext:pdf   ·   *.mkv size:>1gb   ·   dm:lastweek" autocomplete="off" spellcheck="false" aria-label="Search" />
+          <span class="kbd" id="hk" title="Quick Search from anywhere"></span>
+        </label>
+      </div>
+      <div class="chips" id="chips" role="group" aria-label="Type filter"></div>
+      <div class="cols" role="row">
+        <button type="button" data-sort="name">Name</button>
+        <button type="button" data-sort="path">Folder</button>
+        <button type="button" data-sort="size" class="num">Size</button>
+        <button type="button" data-sort="date" class="num">Modified</button>
+      </div>
+      <div class="list" id="list" tabindex="0" role="listbox" aria-label="Results"><div class="spacer" id="spacer"></div></div>
+      <div class="foot" id="foot"></div>
+    </main>
+
+    <main class="main org hidden" id="page-organize">
+      <div class="orghead">
+        <div>
+          <h2>Organize</h2>
+          <p class="sub">Sortwyn suggests, you choose. Nothing moves until you press Apply — and every move can be undone.</p>
+        </div>
+      </div>
+      <div class="orgbar">
+        <label class="sbar"><span id="ic-folder"></span><input id="orgfolder" placeholder="Folder to tidy (empty = Downloads)" aria-label="Folder to tidy" spellcheck="false" /></label>
+        <button type="button" class="btn" id="orgscan">Scan</button>
+      </div>
+      <div class="orginto" role="group" aria-label="Where new folders go">
+        <span>New folders go</span>
+        <button type="button" class="chip" data-into="inside" aria-pressed="false">In a “Sortwyn” folder here</button>
+        <button type="button" class="chip" data-into="same" aria-pressed="true">Right inside this folder</button>
+        <button type="button" class="chip" data-into="sortwyn" aria-pressed="false">In my Sortwyn folder</button>
+        <span class="grow"></span>
+        <button type="button" class="chip" id="orgdeep" aria-pressed="false" title="Folders with mixed files get their own sub-folders. App, website and code folders, albums and one-kind folders are left as they are.">Also tidy mixed folders inside</button>
+      </div>
+      <div class="orgmeta" id="orgmeta"></div>
+      <div class="orglist" id="orglist"></div>
+      <div class="orgfoot" id="orgfoot"></div>
+    </main>
+
+    <main class="main org hidden" id="page-drives">
+      <div class="orghead"><div><h2>Drive Clean-up</h2><p class="sub">A messy USB or hard drive, sorted in one go. You see the before and after first; the drive keeps its own history, so you can undo on any PC.</p></div></div>
+      <div class="driveopts" id="driveopts"></div>
+      <div class="drivecards" id="drivecards"></div>
+      <div class="orgbar"><label class="sbar"><span id="ic-folder2"></span><input id="drivefolder" placeholder="…or a messy folder, e.g. D:\Old Laptop Backup" aria-label="Folder to clean up" spellcheck="false" /></label><button type="button" class="btn" id="drivescan">Scan</button></div>
+      <div class="orgmeta" id="drivemeta"></div>
+      <div class="orglist" id="drivelist"></div>
+      <div class="orgfoot" id="drivefoot"></div>
+    </main>
+
+    <main class="main org hidden" id="page-library">
+      <div class="orghead"><div><h2>Library</h2><p class="sub">Every page and file of one kind on this PC, in one place. Folders here are yours to make — the files never move.</p></div></div>
+      <div class="libbar"><div class="seg" id="libkinds"></div><label class="sbar"><input id="libq" placeholder="Filter by title, name or folder" aria-label="Filter the library" spellcheck="false" /></label></div>
+      <div class="orgmeta" id="libmeta"></div>
+      <div class="libwrap"><nav class="libside" id="libside" aria-label="Library folders"></nav><div class="libgrid" id="libgrid"></div></div>
+    </main>
+
+    <main class="main org hidden" id="page-notes">
+      <div class="notewrap">
+        <aside class="noteside">
+          <div class="notebar"><label class="sbar"><input id="noteq" placeholder="Search notes" aria-label="Search notes" spellcheck="false" /></label><button type="button" class="btn" id="notenewbtn">New</button></div>
+          <div class="notefilters" id="notefilters"></div>
+          <div class="notelist" id="notelist"></div>
+        </aside>
+        <section class="noteedit" id="noteedit"></section>
+      </div>
+    </main>
+
+    <main class="main org hidden" id="page-dupes">
+      <div class="orghead"><div><h2>Duplicates</h2><p class="sub">Exact copies (byte for byte) or photos that look the same. Extra copies go to the Recycle Bin — restore them from there anytime.</p></div>
+        <div class="seg" id="dupemode"><button type="button" data-dmode="exact" aria-pressed="true">Exact copies</button><button type="button" data-dmode="alike" aria-pressed="false">Look-alike photos</button></div></div>
+      <div class="dupebar"><div class="roots" id="duperoots"></div>
+        <div class="addroot"><input id="dupenew" placeholder="Add a folder, e.g. D:\Backup" aria-label="Folder to scan for duplicates" spellcheck="false" /><button type="button" class="btn ghost" id="dupeadd">Add</button></div>
+        <div class="seg" id="dupemin"><button type="button" data-min="100" aria-pressed="true">100 KB+</button><button type="button" data-min="1024" aria-pressed="false">1 MB+</button><button type="button" data-min="10240" aria-pressed="false">10 MB+</button></div>
+        <button type="button" class="btn" id="dupescan">Find duplicates</button></div>
+      <div class="orgmeta" id="dupemeta"></div>
+      <div class="orglist" id="dupelist"></div>
+      <div class="orgfoot" id="dupefoot"></div>
+    </main>
+
+    <main class="main org hidden" id="page-space">
+      <div class="orghead"><div><h2>Free space</h2><p class="sub">See what fills a drive, and clear what is safe to clear. Files go to the Recycle Bin.</p></div>
+        <div class="seg" id="spacetabs"><button type="button" data-stab="map" aria-pressed="true">Disk map</button><button type="button" data-stab="junk" aria-pressed="false">Clean-up</button></div></div>
+      <div id="spacemap" class="spacepane">
+        <div class="orgbar"><div class="spacedrives" id="spacedrives"></div><label class="sbar"><input id="spacefolder" placeholder="…or a folder, e.g. C:\Users\me\Videos" aria-label="Folder to measure" spellcheck="false" /></label><button type="button" class="btn" id="spacego">Measure</button></div>
+        <div class="spacecrumb" id="spacecrumb"></div>
+        <div class="orglist" id="spacelist"><div class="empty"><p>Pick a drive or a folder to see what takes the room.</p></div></div>
+      </div>
+      <div id="spacejunk" class="spacepane hidden">
+        <div class="orgmeta" id="junkmeta"></div>
+        <div class="orglist" id="junklist"></div>
+        <div class="orgfoot" id="junkfoot"></div>
+      </div>
+    </main>
+
+    <main class="main org hidden" id="page-timeline">
+      <div class="orghead"><div><h2>Timeline</h2><p class="sub">Everything Sortwyn moved. Undo one file or a whole batch.</p></div></div>
+      <div class="orgbar"><label class="sbar"><span id="ic-search4"></span><input id="wherego" placeholder="Where did my file go?  type part of its name" aria-label="Where did my file go" spellcheck="false" /></label></div>
+      <div class="orglist" id="tllist"></div>
+      <div class="orgfoot" id="tlfoot"></div>
+    </main>
+
+    <main class="main settings hidden" id="page-settings">
+      <h2>Settings</h2>
+      <p class="sub">Every option is searchable.</p>
+      <label class="sbar setsearch"><span id="ic-search3"></span><input id="setq" placeholder="Find a setting…" aria-label="Find a setting" /></label>
+      <div id="groups"></div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
